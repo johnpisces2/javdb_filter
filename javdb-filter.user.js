@@ -3,8 +3,9 @@
 // @namespace    local.avfilter
 // @version      0.2.5
 // @description  Add dynamic filters and cross-page collector on javdb.com listings
+// @match        https://javdb581.com/*
+// @match        https://javdb582.com/*
 // @match        https://javdb.com/*
-// @match        https://www.javdb.com/*
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
@@ -192,7 +193,7 @@
     panel.innerHTML = `
       <div class="avf-row">
         <label>最低評分 (0-5)
-          <input type="number" id="avf-min-score" min="0" max="5" step="0.1" value="0" />
+          <input type="number" id="avf-min-score" min="0" max="5" step="0.1" value="4" />
         </label>
         <label>最低評價人數
           <input type="number" id="avf-min-votes" min="0" step="1" value="0" />
@@ -206,10 +207,10 @@
       </div>
       <div class="avf-row">
         <label>目標數量
-          <input type="number" id="avf-target-count" min="1" step="1" value="100" />
+          <input type="number" id="avf-target-count" min="1" step="1" value="300" />
         </label>
         <label>最多掃描頁數
-          <input type="number" id="avf-max-pages" min="1" step="1" value="10" />
+          <input type="number" id="avf-max-pages" min="1" step="1" value="30" />
         </label>
         <button id="avf-collect" type="button">跨頁蒐集</button>
       </div>
@@ -525,7 +526,7 @@
     });
 
     resetBtn.addEventListener('click', () => {
-      minScoreInput.value = '0';
+      minScoreInput.value = '4';
       minVotesInput.value = '0';
       withSubtitleInput.checked = false;
       scheduleApplyFilter();
@@ -547,8 +548,8 @@
 
     collectBtn.addEventListener('click', async () => {
       const filter = getFilterState();
-      const targetCount = Math.max(1, Number(targetCountInput.value || 100));
-      const maxPages = Math.max(1, Number(maxPagesInput.value || 10));
+      const targetCount = Math.max(1, Number(targetCountInput.value || 300));
+      const maxPages = Math.max(1, Number(maxPagesInput.value || 30));
       const startPage = Math.max(1, Number(new URL(window.location.href).searchParams.get('page') || 1));
 
       const results = [];
